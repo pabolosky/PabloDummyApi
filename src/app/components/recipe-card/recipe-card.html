@@ -1,0 +1,54 @@
+<div class="bg-white shadow-lg rounded-2xl p-6 hover:shadow-2xl transition duration-300 flex flex-col justify-between h-full">
+
+  <div class="mb-4">
+    <h3 class="text-xl font-bold text-gray-800 mb-2">
+      {{ recipe.name }}
+    </h3>
+    <span class="text-sm text-gray-500 block">
+      <span class="font-semibold text-gray-700">Cocina:</span> {{ recipe.cuisine }}
+    </span>
+  </div>
+
+  <div class="flex flex-col justify-between flex-1 space-y-2 text-gray-700 text-sm">
+
+    <div class="flex justify-between">
+      <span class="font-semibold text-gray-800">Prep:</span>
+      <span>{{ recipe.prepTimeMinutes }} min</span>
+    </div>
+
+    <div class="flex justify-between">
+      <span class="font-semibold text-gray-800">Cocción:</span>
+      <span>{{ recipe.cookTimeMinutes }} min</span>
+    </div>
+
+    <div class="flex justify-between">
+      <span class="font-semibold text-gray-800">Porciones:</span>
+      <span>{{ recipe.servings }}</span>
+    </div>
+
+    <div class="flex justify-between">
+      <span class="font-semibold text-gray-800">Dificultad:</span>
+      <span>{{ recipe.difficulty }}</span>
+    </div>
+
+    <div>
+      <span class="font-semibold text-gray-800">Ingredientes:</span>
+      <ul class="list-disc list-inside mt-1 space-y-1">
+        <li *ngFor="let ingredient of recipe.ingredients">
+          {{ ingredient }}
+        </li>
+      </ul>
+    </div>
+
+    <div class="flex flex-wrap gap-2 mt-2">
+      <span *ngFor="let tag of recipe.tags"
+            class="bg-green-100 text-green-700 text-xs font-medium px-2 py-1 rounded-full">
+        {{ tag }}
+      </span>
+    </div>
+
+  </div>
+
+</div>
+
+  
